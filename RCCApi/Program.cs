@@ -10,7 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<RccContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("pgdb")));
-
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -19,6 +19,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseAuthorization();
 

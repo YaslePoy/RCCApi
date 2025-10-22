@@ -6,7 +6,7 @@ using RCCApi.Models;
 namespace RCCApi.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/auth")]
 public class AuthController(RccContext context) : Controller
 {
     [HttpPost]
